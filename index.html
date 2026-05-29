@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>梦想豪宅</title>
+    <link rel="stylesheet" href="styles.css?v=20260529-4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-view" id="homeView">
+        <header class="home-header">
+          <p class="eyebrow">Rental Notes</p>
+          <h1>梦想豪宅</h1>
+          <p>通勤参考：英冠悦创中心 2 号楼 21 层。</p>
+        </header>
+
+        <section class="home-grid" aria-label="房源分类">
+          <button class="home-card seen" type="button" data-status="已看">
+            <span class="count" id="seenCount">0</span>
+            <span class="label">已看房源</span>
+            <span class="hint">记录真实感受、优缺点和复看判断</span>
+          </button>
+          <button class="home-card todo" type="button" data-status="待看">
+            <span class="count" id="todoCount">0</span>
+            <span class="label">待看房源</span>
+            <span class="hint">整理路线、时间和要问的问题</span>
+          </button>
+          <button class="home-card shortlist" type="button" data-status="重点候选">
+            <span class="count" id="shortlistCount">0</span>
+            <span class="label">重点候选</span>
+            <span class="hint">放最值得比较和推进的选择</span>
+          </button>
+          <button class="home-card rejected" type="button" data-status="已淘汰">
+            <span class="count" id="rejectedCount">0</span>
+            <span class="label">已淘汰</span>
+            <span class="hint">保留放弃原因，避免反复纠结</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="category-view hidden" id="categoryView">
+        <header class="category-header">
+          <button class="back-button" type="button" id="backButton" aria-label="返回首页">←</button>
+          <div>
+            <p class="eyebrow">Category</p>
+            <h2 id="categoryTitle">已看房源</h2>
+          </div>
+          <div class="category-actions">
+            <span id="visibleCount">0 套</span>
+            <button class="add-button" type="button" id="addPropertyButton">新增待看</button>
+          </div>
+        </header>
+
+        <section class="category-layout">
+          <div class="property-list" id="propertyList"></div>
+
+          <article class="detail-panel" aria-label="房源详情">
+            <div class="detail-title-row">
+              <div>
+                <p class="status-pill" id="detailStatus">待看</p>
+                <h2 id="detailName">房源名称</h2>
+              </div>
+            </div>
+
+            <div class="edit-panel" id="editPanel">
+              <label>
+                状态
+                <select id="statusSelect">
+                  <option value="待看">待看</option>
+                  <option value="已看">已看</option>
+                  <option value="重点候选">重点候选</option>
+                  <option value="已淘汰">已淘汰</option>
+                </select>
+              </label>
+              <label>
+                看房体感
+                <textarea id="feelingInput" rows="3" placeholder="比如：采光很好，但楼道有点旧。"></textarea>
+              </label>
+              <div class="edit-actions">
+                <button class="done-button" type="button" id="seenButton">已看完</button>
+                <button class="move-button" type="button" data-move-status="重点候选">重点候选</button>
+                <button class="move-button" type="button" data-move-status="已淘汰">淘汰</button>
+                <button class="save-button" type="button" id="saveButton">保存</button>
+              </div>
+            </div>
+
+            <p class="detail-note" id="detailNote"></p>
+
+            <div class="photo-strip" id="detailPhotos"></div>
+
+            <div class="info-grid">
+              <div>
+                <span>租金</span>
+                <strong id="detailRent"></strong>
+              </div>
+              <div>
+                <span>户型面积</span>
+                <strong id="detailLayout"></strong>
+              </div>
+              <div>
+                <span>楼层朝向</span>
+                <strong id="detailLocation"></strong>
+              </div>
+              <div>
+                <span>通勤</span>
+                <strong id="detailCommute"></strong>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3>标签</h3>
+              <div class="tag-row" id="detailTags"></div>
+            </div>
+
+            <div class="detail-columns">
+              <div class="detail-section">
+                <h3>优点</h3>
+                <ul id="detailPros"></ul>
+              </div>
+              <div class="detail-section">
+                <h3>缺点</h3>
+                <ul id="detailCons"></ul>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3>待确认</h3>
+              <ul id="detailQuestions"></ul>
+            </div>
+
+            <div class="detail-section">
+              <h3>看房记录</h3>
+              <p id="detailVisit"></p>
+            </div>
+
+            <div class="detail-section">
+              <h3>我的体感</h3>
+              <p id="detailFeeling"></p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div class="image-modal hidden" id="imageModal" aria-hidden="true">
+      <button class="modal-close" type="button" id="modalClose" aria-label="关闭图片">×</button>
+      <img id="modalImage" alt="" />
+      <p id="modalCaption"></p>
+    </div>
+
+    <div class="form-modal hidden" id="propertyModal" aria-hidden="true">
+      <form class="property-form" id="propertyForm">
+        <div class="form-title-row">
+          <div>
+            <p class="eyebrow">New Rental</p>
+            <h2>新增待看房源</h2>
+          </div>
+          <button class="form-close" type="button" id="formClose" aria-label="关闭新增表单">×</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            房源名字
+            <input id="newName" name="name" required placeholder="比如：某某小区1号" />
+          </label>
+          <label>
+            租金
+            <input id="newRent" name="rent" placeholder="比如：¥3,500/月" />
+          </label>
+          <label>
+            户型面积
+            <input id="newLayout" name="layout" placeholder="比如：二室一厅 / 80m²" />
+          </label>
+          <label>
+            楼层朝向
+            <input id="newLocation" name="location" placeholder="比如：8层 · 南向 · 电梯" />
+          </label>
+          <label class="wide">
+            通勤
+            <input id="newCommute" name="commute" placeholder="比如：电动车 20 分钟；距地铁 500m" />
+          </label>
+          <label class="wide">
+            标签
+            <input id="newTags" name="tags" placeholder="用顿号或逗号分开，比如：民水民电、近地铁、采光好" />
+          </label>
+          <label class="wide">
+            备注
+            <textarea id="newNote" name="note" rows="3" placeholder="先写最关键的印象和注意事项。"></textarea>
+          </label>
+          <label>
+            优点
+            <textarea id="newPros" name="pros" rows="3" placeholder="一行写一个。"></textarea>
+          </label>
+          <label>
+            缺点
+            <textarea id="newCons" name="cons" rows="3" placeholder="一行写一个。"></textarea>
+          </label>
+          <label class="wide">
+            待确认
+            <textarea id="newQuestions" name="questions" rows="3" placeholder="一行写一个，比如：水电性质、押金、噪音。"></textarea>
+          </label>
+          <label class="wide file-label">
+            房源图片
+            <input id="newPhotos" name="photos" type="file" accept="image/*" multiple />
+            <span>可以一次选多张，会自动压缩后保存。</span>
+          </label>
+        </div>
+
+        <p class="form-message" id="formMessage"></p>
+        <div class="form-actions">
+          <button class="done-button" type="button" id="formCancel">取消</button>
+          <button class="save-button" type="submit">生成待看房源</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
